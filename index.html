@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI ID Photo Generator</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@1.0.0"
+        }
+      }
+    </script>
+</head>
+<body>
+    <main id="app-container">
+        <header>
+            <h1>AI ID Photo Generator</h1>
+            <p>Upload a portrait and let AI create a professional ID photo for you.</p>
+        </header>
+
+        <div id="controls-container">
+            <form id="photo-form">
+                <h2>1. Upload & Customize</h2>
+
+                <div id="upload-area">
+                    <input type="file" id="photo-input" name="photo" accept="image/*" required>
+                    <p>Drag & drop an image or click to upload</p>
+                </div>
+                
+                <div id="preview-container" class="hidden">
+                    <img id="preview-image" src="#" alt="Image preview">
+                </div>
+                
+                <h3>Clothing</h3>
+                <div class="options-group">
+                    <label><input type="radio" name="clothing" value="keep original" checked><span>Keep Original</span></label>
+                    <label><input type="radio" name="clothing" value="a professional business suit"><span>Suit</span></label>
+                    <label><input type="radio" name="clothing" value="a simple collared shirt"><span>Shirt</span></label>
+                    <label><input type="radio" name="clothing" value="a plain polo shirt"><span>Polo</span></label>
+                </div>
+
+                <h3>Hairstyle</h3>
+                <div class="options-group">
+                    <label><input type="radio" name="hair" value="keep original" checked><span>Keep Original</span></label>
+                    <label><input type="radio" name="hair" value="a neat and tidy professional hairstyle"><span>Neat</span></label>
+                    <label><input type="radio" name="hair" value="a short, professional hairstyle"><span>Short</span></label>
+                </div>
+
+                <h3>Background Color</h3>
+                <div class="options-group">
+                    <label><input type="radio" name="background" value="blue" checked><span>Blue</span></label>
+                    <label><input type="radio" name="background" value="white"><span>White</span></label>
+                    <label><input type="radio" name="background" value="gray"><span>Gray</span></label>
+                </div>
+
+                <button type="submit" id="generate-button" disabled>Generate Photo</button>
+            </form>
+        </div>
+
+        <div id="result-container">
+            <h2>2. Result</h2>
+            <div id="result-placeholder">
+                <p>Your generated photo will appear here.</p>
+            </div>
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p>Generating your photo... This may take a moment.</p>
+            </div>
+            <div id="result-display" class="hidden">
+                 <img id="result-image" alt="Generated ID photo">
+            </div>
+             <div id="error-message" class="hidden">
+                <p>Sorry, something went wrong. Please try a different image or prompt.</p>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #1c1e21;
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+#app-container {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 900px) {
+    #app-container {
+        grid-template-columns: 400px 1fr;
+        grid-template-areas:
+            "header header"
+            "controls result";
+    }
+}
+
+header {
+    grid-area: header;
+    text-align: center;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+header h1 {
+    color: #333;
+    margin: 0;
+}
+
+header p {
+    color: #666;
+    margin: 0.5rem 0 0;
+}
+
+#controls-container {
+    grid-area: controls;
+}
+
+#result-container {
+    grid-area: result;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    min-height: 300px;
+    padding: 1rem;
+    text-align: center;
+    position: relative;
+}
+
+h2, h3 {
+    color: #333;
+}
+
+h2 {
+    width: 100%;
+    margin: 0 0 1.5rem 0;
+}
+
+h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #555;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+#upload-area:hover, #upload-area.highlight {
+    background-color: #e9f5ff;
+    border-color: #007bff;
+}
+#upload-area input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+#upload-area p {
+    margin: 0;
+    color: #666;
+}
+
+#preview-container {
+    margin-top: 1rem;
+    text-align: center;
+}
+#preview-container img {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.options-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.options-group label {
+    background-color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid #ccc;
+    font-size: 0.9em;
+    user-select: none;
+}
+.options-group input[type="radio"] {
+    display: none;
+}
+.options-group label:has(input:checked) {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+#generate-button {
+    background: #007bff;
+    color: white;
+    padding: 0.9rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 2rem;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+#generate-button:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+#generate-button:disabled {
+    background-color: #a0cffc;
+    cursor: not-allowed;
+}
+
+
+#loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: #555;
+}
+
+.spinner {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #007bff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#result-display, #error-message {
+    width: 100%;
+}
+
+#result-display img {
+    max-width: 100%;
+    max-height: 500px;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+#error-message p {
+    color: #d93025;
+    font-weight: 500;
+}
